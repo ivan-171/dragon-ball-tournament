@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dragon Draft Tournament</title>
+  <title>Dragon Draft Tournament · Interfaz 1.1</title>
   <style>
     :root {
       --bg: #090b11;
@@ -606,7 +606,96 @@
       .chip { font-size: .72rem; padding-inline: 7px; }
       .dock-actions .btn.primary { width: 112px; padding: 0 8px; }
     }
-  </style>
+  
+/* Interface 1.1 — Tournament manga panels, quick four-way comparison. */
+:root{color-scheme:light;--bg:#f4f0e6;--panel:#f4f0e6;--panel-2:#26242b;--line:#c4bdb0;--text:#24222a;--muted:#5b5860;--orange:#b95424;--gold:#885423;--cyan:#476277;--green:#276746;--red:#a43733;--purple:#73568d;--shadow:none;--radius:2px}
+html{scroll-behavior:auto}
+body{background:#d7d1c3;color:var(--text);font-family:Arial,system-ui,-apple-system,sans-serif;padding-bottom:0}
+.app{background:#f4f0e6;max-width:1180px;min-height:100vh;padding:18px 24px 38px}
+.topbar{background:#24222a;color:#fff5e3;margin:0 -24px 0;padding:16px 24px;align-items:center;gap:12px;border-bottom:5px solid #d86d31;position:relative;overflow:hidden}
+.topbar:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 30px,#d86d311c 31px 33px,transparent 34px 64px);opacity:.8}
+.brand,.top-actions{position:relative;z-index:1}.brand{gap:10px}
+.mark{width:47px;height:47px;border:2px solid #f8d5aa;border-radius:50%;background:#dc7135;color:#2b2220;box-shadow:3px 3px 0 #17151a;font-size:25px;font-weight:900;transform:rotate(-9deg)}
+h1{font:900 italic clamp(25px,3vw,40px)/.98 Arial,sans-serif;letter-spacing:-1.8px;color:#fff3e0}
+.topbar .subtitle{color:#e0d6cd;font-size:12px;line-height:1.3;margin-top:4px}
+.btn{background:none;border:1px solid #a39d94;color:#302b2b;border-radius:2px;font-size:13px;font-weight:750;min-height:42px;padding:0 12px}
+.btn:hover{background:#dfd8cb}.btn.primary{background:#d96f34;color:#211d20;border:1px solid #d96f34;box-shadow:none}.btn.primary:hover{background:#e58a50}
+.topbar .btn{color:#f9f3e9;border-color:#77717a}.topbar .btn.primary{color:#201b1e;border-color:#d96f34}
+.topbar .btn:hover:not(.primary){background:#3b363e}.btn.danger{background:none;color:#a43733;border:1px solid #b78277}.topbar .btn.danger{color:#ffc3b1;border-color:#b78277}
+button:focus-visible,.slot:focus-visible{outline:3px solid #d66d32;outline-offset:2px}
+.summary{gap:0;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 12px;border-bottom:2px solid #302d2f}
+.metric{padding:9px 11px;border:0;border-right:1px solid #b7b0a4;border-radius:0;background:none;text-align:center}.metric:last-child{border-right:0}
+.metric b{font:900 25px/1 Arial,sans-serif;color:#29242a;font-variant-numeric:tabular-nums}
+.metric span{margin-top:3px;text-transform:none;letter-spacing:0;color:#5c565b;font-size:11px}
+.layout{grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:18px}
+.panel{background:none;border:0;border-top:2px solid #302d2f;border-radius:0;box-shadow:none;overflow:visible;min-width:0}
+.panel-head{padding:8px 0;border-bottom:1px solid #c4bdb0;gap:8px}.panel-head h2{font-size:18px;font-weight:850;letter-spacing:-.5px}
+.panel-body{padding:8px 0}.subtitle{font-size:12px;color:#5b565b;margin-top:3px}
+.team-grid{gap:0}
+.slot{border:0;border-bottom:1px solid #c4bdb0;border-radius:0;background:transparent;min-height:86px;padding:9px 5px;grid-template-columns:38px minmax(0,1fr);gap:8px}
+.slot.selected{border:0;border-bottom:2px solid #d66d32;background:#f0d8bb;box-shadow:inset 4px 0 #d66d32}
+.slot small{color:#855322;text-transform:none;letter-spacing:0;font-size:11px}
+.slot h3{font-size:15px;margin:2px 0 3px;font-weight:800;line-height:1.1}
+.slot p{font-size:12px;color:#5b565b;line-height:1.3}.slot .role-cue{margin-top:4px}
+.avatar{width:38px;height:38px;border:1px solid #302d2f;background:#dfd8cb;border-radius:2px;color:#221e21;box-shadow:none;font-weight:850;font-size:14px}
+.avatar.empty{border:1px solid #a9a296;background:none;color:#70675e;border-radius:2px}
+.draft-panel{gap:12px}.status-strip{gap:4px 9px}
+.chip,.chip.good,.chip.warn{padding:3px 0;min-height:0;border:0;border-radius:0;background:none;color:#5b565b;font-size:11px;font-weight:650}
+.chip.good{color:#276746}.chip.warn{color:#885423}
+.offers{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.fighter-card{background:#29262e;color:#fff4e6;overflow:hidden;border:0;border-top:4px solid #d96f34;border-radius:0;box-shadow:0 3px #b7aa95;padding:9px 8px;gap:7px;min-height:270px;position:relative}
+.fighter-card:hover{background:#38343c;box-shadow:0 3px #b7aa95;transform:translateY(-1px)}
+.fighter-top{grid-template-columns:36px minmax(0,1fr);gap:6px;align-items:start}
+.fighter-card .avatar{width:35px;height:35px;clip-path:polygon(0 0,100% 0,100% 80%,80% 100%,0 100%);border:0;border-radius:0}
+.fighter-name h3{font-size:14px;line-height:1.1;min-height:0;-webkit-line-clamp:3;overflow-wrap:anywhere;color:#fff4e6}.fighter-name p{color:#cfc7cd;font-size:11px;margin:2px 0 0}
+.rarity{padding:2px 4px;border:0!important;border-radius:0;font-weight:750;font-size:10px;text-transform:none}
+.fit-row{padding:5px 0;gap:3px;border:0;border-top:1px solid #6a616a;border-bottom:1px solid #6a616a;background:none;border-radius:0}
+.fit-row small{color:#f5ebe1;font-size:11px;font-weight:650}.fit-reason{color:#c4bdc4;font-size:10px;line-height:1.15;margin-top:3px}
+.role-cue span,.fit-pill,.tag{border:0;border-radius:0;background:none;color:#5d575e;font-size:10px;padding:0;font-weight:650}
+.role-cue span+span:before,.tag+.tag:before{content:'· ';color:#8e8790}
+.fighter-card .fit-pill.good{color:#aee3b7}.fighter-card .fit-pill.ok{color:#f2d69d}.fighter-card .fit-pill.bad{color:#f9ada7}.fit-pill.good{color:#276746}.fit-pill.ok{color:#885423}.fit-pill.bad{color:#a43733}
+.bars{gap:4px}.bar{grid-template-columns:27px minmax(0,1fr) 24px;gap:4px;color:#e5dce2;font-size:10px;font-weight:650}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:5px;border-radius:0;background:#55505a}.fill{background:#e8a05f;border-radius:0}.bar:nth-child(2) .fill{background:#8fc2bc}.bar:nth-child(3) .fill{background:#ccbaea}.bar:nth-child(4) .fill{background:#d4d0c4}.bar:nth-child(5) .fill{background:#f0c983}
+.tags{gap:3px;line-height:1.15}.tag{color:#c5bdc9;font-size:10px;font-weight:500}
+.note{color:#5b565b;font-size:12px;line-height:1.4}
+.synergy,.hall-item,.fight{border:0;border-bottom:1px solid #c4bdb0;border-radius:0;background:none;padding:9px 0;gap:7px;color:#24222a}
+.synergy-list,.log-list,.hall-list{gap:0}.badge{border-radius:0;background:#e3d4bc;color:#845022}.synergy span,.fight span,.hall-item small{color:#5b565b}
+.result{margin-top:8px}.result-hero{background:#24222a;color:#fff4e6;padding:15px;border:0;border-left:5px solid #d96f34;position:relative;overflow:hidden}
+.result-hero h2{font:900 italic clamp(23px,3vw,36px)/1 Arial,sans-serif;letter-spacing:-.9px}.result-hero p{color:#f0e5d9;font-size:13px}
+.result-hero:after{content:'';position:absolute;right:0;bottom:0;width:22%;height:6px;background:#d96f34}
+.fight .win{color:#276746}.fight .loss{color:#a43733}
+.footer-grid{gap:14px;margin-top:3px}
+.empty-state{min-height:96px;border:0;border-left:3px solid #c4bdb0;border-radius:0;background:#e9e3d7;grid-column:1/-1;padding:13px;text-align:left}
+.mobile-dock{background:#24222a;color:#fff4e6;border-top:3px solid #d96f34;backdrop-filter:none;padding:6px 10px calc(6px + var(--safe-bottom))}
+.dock-info{color:#d8cfcf;font-size:11px}.dock-info b{color:#fff4e6;font-size:13px}.mobile-dock .btn{border-color:#77717a;color:#fff4e6}.mobile-dock .btn.primary{color:#211d20;border-color:#d96f34}
+@media(max-width:1040px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+ body{padding-bottom:calc(70px + var(--safe-bottom));background:#f4f0e6}.app{padding:0 10px 19px}
+ .topbar{margin:0 -10px;padding:9px 10px 8px;gap:8px;border-bottom-width:3px}
+ .mark{width:36px;height:36px;font-size:20px}.brand{gap:8px}
+ h1{font-size:25px;line-height:.97;letter-spacing:-1px}.topbar .subtitle{font-size:11px;margin-top:3px}
+ .top-actions{gap:5px;display:flex}.top-actions .btn{min-height:38px;font-size:12px;padding:0 9px}
+ .summary{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:8px}.metric{padding:7px 4px}.metric b{font-size:20px}.metric span{font-size:9px}
+ .layout{grid-template-columns:1fr;gap:10px}.panel-head{padding:6px 0}.panel-head h2{font-size:17px}
+ .panel-body{padding:6px 0}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+ .slot{min-height:57px;grid-template-columns:25px minmax(0,1fr);padding:5px 3px;gap:5px;align-content:center}
+ .slot .avatar{width:25px;height:25px;font-size:10px}.slot small{font-size:11px}.slot h3{font-size:12px;margin:2px 0 3px}
+ .slot:has(.avatar.empty) h3{display:none}.slot:has(.avatar.empty):not(.selected) p{display:none}.slot:has(.avatar.empty):not(.selected) .role-cue{display:none}
+ .slot p{font-size:10px;line-height:1.15}.slot .role-cue{gap:3px;margin-top:1px}.slot.selected .role-cue{display:none}.slot .role-cue span,.slot .fit-pill{font-size:9px}
+ .offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin-top:7px!important}
+ .fighter-card{padding:7px 6px;min-height:220px;gap:5px}.fighter-top{grid-template-columns:28px minmax(0,1fr);gap:4px}.fighter-card .avatar{width:28px;height:28px;font-size:11px}
+ .fighter-name h3{font-size:13px;line-height:1.05}.fighter-name p{font-size:10px}.rarity{font-size:9px;padding:2px 3px}
+ .fit-row{padding:4px 0;gap:2px}.fit-row small{font-size:10px}.fit-pill,.fit-reason{font-size:9px}.bar{grid-template-columns:24px minmax(0,1fr) 20px;gap:3px;font-size:9px}.track{height:5px}.tag{font-size:9px}
+ .chip{font-size:10px;padding:2px 0}.status-strip{gap:3px 8px}
+ .footer-grid{grid-template-columns:1fr;gap:8px}.dock-actions .btn.primary{width:88px;font-size:13px;padding:0 7px}.dock-actions .btn{min-height:39px}
+ #dockUndoBtn{font-size:0;width:39px}#dockUndoBtn:before{content:'↶';font-size:22px}
+ .result-hero{padding:12px}.result-hero p{font-size:12px}
+}
+@media(max-width:350px){.topbar h1{font-size:22px}.fighter-name h3{font-size:12px}.fighter-top{grid-template-columns:24px 1fr}.fighter-card .avatar{width:24px;height:24px}.fighter-card{padding:6px 5px}.fit-row small{font-size:9px}.metric span{font-size:9px}.name{overflow-wrap:anywhere}}
+@media(min-width:700px) and (max-width:860px){.team-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.offers{grid-template-columns:repeat(4,minmax(0,1fr))}.fighter-card{min-height:230px}}
+@media(min-width:1041px){.fighter-card{min-height:218px}}
+@media(max-width:860px){.top-actions #undoBtn{display:none}.dock-actions #rerollBtn{font-size:11px;padding:0 7px;color:#f9f3e9;min-width:58px}.dock-actions #rerollBtn:disabled{opacity:.45}.dock-actions .btn.primary{width:80px}.dock-actions{gap:4px}.dock-info{min-width:0}.dock-info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+</style>
 </head>
 <body>
   <main class="app">
@@ -1467,5 +1556,9 @@
 
     render();
   </script>
+<script>
+// Presentation only: retain the original button and its game listener when relocating it.
+(()=>{const mq=matchMedia('(max-width:860px)'),r=document.getElementById('rerollBtn'),desktop=document.querySelector('.top-actions'),dock=document.querySelector('.dock-actions');function layoutReroll(){if(mq.matches)dock.insertBefore(r,dock.firstChild);else desktop.insertBefore(r,document.getElementById('undoBtn'));}mq.addEventListener('change',layoutReroll);layoutReroll();})();
+</script>
 </body>
 </html>
